@@ -69,7 +69,7 @@ Versions auto-resolved from type map, overridable. Global config via `initZooza(
 ## Acceptance Criteria
 
 - [x] `pnpm install && pnpm build` succeeds from clean checkout, builds all packages
-- [ ] `examples/vanilla-html` renders a widget using only `@zooza/widgets-wc` dist file *(needs live browser test — owner)*
+- [x] `examples/vanilla-html` renders a widget using only `@zooza/widgets-wc` dist file — verified 2026-06-05 in Playwright against live API (key b1d9db1598): `/v1/courses` 200, full registration form rendered, identical network flow to stock snippet
 - [ ] React example mounts/unmounts widget without console errors; works in Next.js App Router page *(needs live browser test — owner)*
 - [ ] Vue + Svelte examples render widget *(needs live browser test — owner)*
 - [x] DOM produced by core matches original snippet structure (body attr, marker script attrs, widget script src incl. encoded ref) — verified statically; URL builder output confirmed (`.../widgets/v2/?type=checkout&ref=https%3A%2F%2F...`)
@@ -110,9 +110,11 @@ Versions auto-resolved from type map, overridable. Global config via `initZooza(
 - 2026-06-05 (owner clarification): embedder `id` = company API key (`test123` in sample snippets), per-company, public, required. Remote script identifies company by reading it from DOM (`document.getElementById(apiKey)`); key never in script URL. `data-widget-id='zooza'` is constant default. Unique-id "fix" was wrong and got reverted — multiple widgets per page share the company key as id, same as stock snippets.
 - 2026-06-05: API regions — `api.zooza.app` (default), `uk.api.zooza.app`, `asia.api.zooza.app`, more coming. `region` option open-ended (`{region}.api.zooza.app`) so future regions need no package update. API base is page-global (body attribute) — one region per page.
 - 2026-06-05: domain capture for widget-embed-contract skipped by owner choice — facts recorded here only.
-- Logo asset pending from owner; placeholder until then.
+- 2026-06-05: Live verification (Playwright, stock vs npm side-by-side, same key): both 200 on `/v1/courses`, full widget UI renders via npm package. Owner's 400 in Vite app traced to React StrictMode double-mount — zooza.js runs twice, localStorage token race ("User data removed from local_storage"), second `/courses` call 400s. Dev-only. Candidate fix in @zooza/widgets-react: defer `loadWidget` by one tick in useEffect, cancel in cleanup — StrictMode's mount/unmount/mount then injects only once. Implement after owner confirms hypothesis (retest without StrictMode).
+- 2026-06-05: Logo done — official wordmark (#FA6900) inlined in core from assets/logo_zooza.svg; changeset for 0.1.1 pending push. Unused Z-mark PNG kept in assets/.
 
 ## Done
 
+- 2026-06-05: **Published 0.1.0 to npm** — all 5 packages live under @zooza scope, with provenance. Via GH Actions (zooza-dev/zooza-widgets-module, changesets flow). Publish debugging trail: missing NPM_TOKEN → EOTP (token type needs 2FA bypass) → provenance requires public repo (owner made public) → provenance requires `repository` field in package.json (added). Registry propagation took ~5 min after successful publish.
 - 2026-06-05: Tasks 1–9, 12 complete. 5 packages build (tsup, ESM+CJS+d.ts), `pnpm publish -r --dry-run` clean. esbuild postinstall allowlisted via `pnpm.onlyBuiltDependencies` (pnpm 10). React `"use client"` preserved by esbuild 0.27 — explicit banner removed (was duplicating). Examples installed via `pnpm install` (full, unfiltered) when needed — package-only installs use `--filter "@zooza/*"`.
 - Remaining before `implemented`: owner live-tests examples against api.zooza.app, real logo asset swap (`packages/core/src/logo.ts`), npm `zooza` org + first publish, phase 2 (angular/qwik).
