@@ -38,5 +38,12 @@
   ],
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zooza-dev/zooza-widgets-module.git",
+    "directory": "packages/svelte"
+  },
+  "homepage": "https://github.com/zooza-dev/zooza-widgets-module#readme",
+  "bugs": "https://github.com/zooza-dev/zooza-widgets-module/issues"
 }
