@@ -1,6 +1,6 @@
 {
   "name": "@zooza/widgets-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React component for embeddable Zooza widgets — SSR-safe, Next.js App Router compatible",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@zooza/widgets-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 component for embeddable Zooza widgets",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@zooza/widgets-wc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "<zooza-widget> custom element — embed Zooza widgets in plain HTML, WordPress, Angular or any framework",
   "license": "MIT",
   "type": "module",
