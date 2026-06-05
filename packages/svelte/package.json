@@ -1,6 +1,6 @@
 {
   "name": "@zooza/widgets-svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Svelte action for embeddable Zooza widgets — works with Svelte 3, 4 and 5",
   "license": "MIT",
   "type": "module",
