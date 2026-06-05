@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # examples (next, vite, …) are heavy and not needed to build packages
+      - run: pnpm install --frozen-lockfile --filter "@zooza/*" --filter .
+
+      - run: pnpm build
+
+      - name: Verify publishable
+        run: pnpm publish -r --dry-run --no-git-checks

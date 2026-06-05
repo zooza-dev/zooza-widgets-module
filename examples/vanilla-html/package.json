@@ -1,0 +1,8 @@
+{
+  "name": "example-vanilla-html",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

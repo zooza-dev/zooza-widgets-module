@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zooza Widgets — vanilla HTML example</title>
+    <!--
+      Local dev: built file from the monorepo (run `pnpm build` first).
+      In production use the CDN instead:
+      <script src="https://unpkg.com/@zooza/widgets-wc"></script>
+    -->
+    <script src="../../packages/wc/dist/zooza-widget.global.js"></script>
+    <script>
+      // Company API key — public identifier, set once for the whole page.
+      // Per-widget override: <zooza-widget api-key="..."> beats this.
+      // Other regions: ZoozaWidgets.initZooza({ apiKey: '...', region: 'uk' })
+      ZoozaWidgets.initZooza({ apiKey: 'test123' });
+    </script>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; }
+      section { margin-bottom: 48px; }
+    </style>
+  </head>
+  <body>
+    <h1>Zooza widgets — vanilla HTML</h1>
+    <p>Two widgets on one page — distinct auto-generated ids, both load independently.</p>
+
+    <section>
+      <h2>Registration (v1)</h2>
+      <zooza-widget type="registration"></zooza-widget>
+    </section>
+
+    <section>
+      <h2>Calendar (v2)</h2>
+      <zooza-widget type="calendar"></zooza-widget>
+    </section>
+
+    <script>
+      document.addEventListener('zooza:load', (e) => console.log('widget loaded:', e.target));
+      document.addEventListener('zooza:error', (e) => console.error('widget failed:', e.detail));
+    </script>
+  </body>
+</html>
